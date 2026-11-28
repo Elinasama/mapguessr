@@ -30,7 +30,7 @@ const STRINGS = {
     'home.modeLi24': '答对每题 +100 分',
     'home.modeBtn2': '开始答题',
     'home.coverAlt1': '威尼斯实景全景',
-    'home.coverAlt2': '实景问答游玩界面截图',
+    'home.coverAlt2': '罗马斗兽场全景',
 
     'guess.subtitle': '模式一 · 全景猜地点',
     'guess.round': '回合',
@@ -150,7 +150,7 @@ const STRINGS = {
     'home.modeLi24': '+100 points for each correct answer',
     'home.modeBtn2': 'Start the quiz',
     'home.coverAlt1': 'Venice panorama',
-    'home.coverAlt2': 'Location quiz gameplay screenshot',
+    'home.coverAlt2': 'Colosseum panorama',
 
     'guess.subtitle': 'Mode 1 · Guess the Place',
     'guess.round': 'Round',
@@ -243,7 +243,7 @@ const STRINGS = {
 };
 
 export function getLang() {
-  return localStorage.getItem(STORE) === 'en' ? 'en' : 'zh';
+  return localStorage.getItem(STORE) === 'zh' ? 'zh' : 'en';
 }
 
 // 其他标签页切换语言时整体刷新，避免「静态文案中文、动态文案英文」的错乱

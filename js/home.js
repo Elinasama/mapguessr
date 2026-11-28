@@ -1,4 +1,4 @@
-import { getLang, setLang, applyI18n } from './i18n.js?v=12';
+import { getLang, setLang, applyI18n } from './i18n.js?v=13';
 
 const buttons = Array.from(document.querySelectorAll('[data-lang]'));
 
