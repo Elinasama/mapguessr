@@ -1,0 +1,287 @@
+{
+  "version": 9,
+  "title": "MapGuessr 街景版",
+  "sources": "全景：Google 街景（需自备 Maps JavaScript API Key）· 地图：OpenStreetMap",
+  "locations": [
+    {
+      "id": "paris",
+      "name": "巴黎 · 埃菲尔铁塔",
+      "nameEn": "Paris · Eiffel Tower",
+      "region": "巴黎 · 法国",
+      "regionEn": "Paris · France",
+      "lat": 48.8584,
+      "lng": 2.2945,
+      "landmark": { "lat": 48.8584, "lng": 2.2945 },
+      "sv": { "pitch": 8, "zoom": 1 },
+      "intro": "塞纳河畔的铁艺高塔，1889 年世博会的入口拱门。",
+      "introEn": "The iron tower by the Seine — gateway arch of the 1889 World's Fair.",
+      "hotspots": [
+        {
+          "id": "paris-tower",
+          "type": "culture",
+          "title": "埃菲尔铁塔",
+          "titleEn": "Eiffel Tower",
+          "anchor": { "lat": 48.8584, "lng": 2.2945 },
+          "height": 80,
+          "content": "铁塔为 1889 年巴黎世界博览会而建，高约 330 米，由古斯塔夫·埃菲尔的事务所用一万八千多个铁件铆接而成。它原本只是临时建筑，计划 20 年后拆除，后来因为塔顶的无线电天线有军事与广播价值才被保留下来，如今成了巴黎的象征。",
+          "contentEn": "Built for the 1889 Paris World's Fair, the tower is about 330 m tall and was assembled from over 18,000 iron parts by Gustave Eiffel's firm. It was meant to be temporary and to be demolished after 20 years, but its top-mounted radio antenna proved valuable for military and broadcast use — so it stayed and became the symbol of Paris."
+        },
+        {
+          "id": "paris-seine",
+          "type": "culture",
+          "title": "塞纳河与耶拿桥",
+          "titleEn": "The Seine & Pont d'Iéna",
+          "anchor": { "lat": 48.8597, "lng": 2.2925 },
+          "height": 3,
+          "content": "塞纳河自东向西穿过巴黎，把城市分成左右两岸。铁塔脚下的耶拿桥建于 1808–1814 年，为迎接拿破仑而命名。河岸两侧的低矮石砌码头已被列入世界遗产，夏天常有人坐在岸边野餐。",
+          "contentEn": "The Seine crosses Paris from east to west, dividing the city into the Left and Right Banks. The Pont d'Iéna at the tower's foot was built in 1808–1814 and named after Napoleon's victory. The low stone quays on both banks are a World Heritage site, and in summer people picnic along the water."
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "name": "罗马 · 斗兽场",
+      "nameEn": "Rome · Colosseum",
+      "region": "罗马 · 意大利",
+      "regionEn": "Rome · Italy",
+      "lat": 41.8902,
+      "lng": 12.4922,
+      "landmark": { "lat": 41.8902, "lng": 12.4922 },
+      "sv": { "pitch": 10, "zoom": 1 },
+      "intro": "两千年前能容纳约五万观众的圆形竞技场。",
+      "introEn": "A circular arena that once held about 50,000 spectators, 2,000 years ago.",
+      "hotspots": [
+        {
+          "id": "rome-colosseum",
+          "type": "culture",
+          "title": "罗马斗兽场",
+          "titleEn": "Colosseum",
+          "anchor": { "lat": 41.8902, "lng": 12.4922 },
+          "height": 30,
+          "content": "斗兽场建于公元 72–80 年，原名弗拉维圆形剧场，可容纳约五万名观众。地下有复杂的通道与升降装置，用来把野兽和角斗士送上舞台。外圈原本是完整的一环，南半部在地震与后世采石中坍塌，才露出今天看到的剖面。",
+          "contentEn": "Built in AD 72–80 as the Flavian Amphitheatre, the Colosseum held about 50,000 spectators. Beneath the arena lay a network of passages and lifts that brought wild animals and gladiators up to the stage. Its outer ring was once complete; the southern half collapsed in earthquakes and later quarrying, revealing the cross-section you see today."
+        },
+        {
+          "id": "rome-arch",
+          "type": "culture",
+          "title": "君士坦丁凯旋门",
+          "titleEn": "Arch of Constantine",
+          "anchor": { "lat": 41.8896, "lng": 12.4907 },
+          "height": 18,
+          "content": "斗兽场西侧的君士坦丁凯旋门建于公元 315 年，纪念君士坦丁大帝在米尔维安桥战役中的胜利。拱门上的浮雕有不少是从更早的图拉真、哈德良纪念建筑上拆下来重新使用的，因此被称为“拼贴的凯旋门”。",
+          "contentEn": "West of the Colosseum, the Arch of Constantine was built in AD 315 to mark Constantine's victory at the Battle of the Milvian Bridge. Many of its reliefs were taken from earlier monuments of Trajan and Hadrian and reused, which is why it has been called a 'collage arch'."
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "name": "威尼斯 · 圣马可广场",
+      "nameEn": "Venice · St Mark's Square",
+      "region": "威尼斯 · 意大利",
+      "regionEn": "Venice · Italy",
+      "lat": 45.4341,
+      "lng": 12.3388,
+      "landmark": { "lat": 45.4345, "lng": 12.3396 },
+      "sv": { "pitch": 6, "zoom": 1 },
+      "intro": "被拿破仑称作“欧洲最美客厅”的水上广场。",
+      "introEn": "The waterborne square Napoleon called 'the finest drawing room in Europe'.",
+      "hotspots": [
+        {
+          "id": "venice-basilica",
+          "type": "culture",
+          "title": "圣马可大教堂",
+          "titleEn": "St Mark's Basilica",
+          "anchor": { "lat": 45.4345, "lng": 12.3396 },
+          "height": 22,
+          "content": "圣马可大教堂始建于 9 世纪，曾长期作为威尼斯共和国的国家教堂。它融合了拜占庭、哥特与文艺复兴风格，金色马赛克穹顶和四匹青铜马最出名。教堂里安放着从亚历山大港运来的圣马可遗骨。",
+          "contentEn": "Begun in the 9th century, St Mark's Basilica long served as the state church of the Venetian Republic. It blends Byzantine, Gothic and Renaissance styles; its golden mosaic domes and four bronze horses are the most famous features. The relics of St Mark, brought from Alexandria, are kept inside."
+        },
+        {
+          "id": "venice-campanile",
+          "type": "culture",
+          "title": "圣马可钟楼",
+          "titleEn": "St Mark's Campanile",
+          "anchor": { "lat": 45.4344, "lng": 12.339 },
+          "height": 20,
+          "content": "广场上的红砖钟楼高约 99 米，建于 12 世纪，1902 年曾整体倒塌，随后按原样重建。它是威尼斯少数可以登顶的观景塔，天气好时能望见潟湖对岸的岛屿。",
+          "contentEn": "The red-brick campanile on the square is about 99 m tall and dates from the 12th century. It collapsed completely in 1902 and was rebuilt exactly as before. It is one of the few towers in Venice you can climb, with views across the lagoon to the islands on clear days."
+        },
+        {
+          "id": "venice-doge",
+          "type": "culture",
+          "title": "总督宫",
+          "titleEn": "Doge's Palace",
+          "anchor": { "lat": 45.4339, "lng": 12.3403 },
+          "height": 18,
+          "content": "总督宫曾是威尼斯共和国的政权中心，总督在此办公、议事与审判。临水一侧的白色石柱与上层浅色石雕形成“上重下轻”的错觉，是威尼斯哥特建筑的代表。",
+          "contentEn": "The Doge's Palace was the seat of power in the Venetian Republic, where the doge worked, deliberated and passed judgement. On the waterfront side, white stone columns and pale upper carvings create a deliberate 'heavy top, light base' illusion — a hallmark of Venetian Gothic architecture."
+        }
+      ]
+    },
+    {
+      "id": "kyoto",
+      "name": "京都 · 伏见稻荷大社",
+      "nameEn": "Kyoto · Fushimi Inari Taisha",
+      "region": "京都 · 日本",
+      "regionEn": "Kyoto · Japan",
+      "lat": 34.9671,
+      "lng": 135.7727,
+      "landmark": { "lat": 34.96691, "lng": 135.7731 },
+      "sv": { "pitch": 3, "zoom": 1 },
+      "intro": "朱红鸟居连成隧道的稻荷信仰总本社。",
+      "introEn": "The head shrine of Inari worship, with tunnels of vermilion torii gates.",
+      "hotspots": [
+        {
+          "id": "kyoto-torii",
+          "type": "culture",
+          "title": "千本鸟居",
+          "titleEn": "Senbon Torii",
+          "anchor": { "lat": 34.96701, "lng": 135.77291 },
+          "height": 4,
+          "content": "伏见稻荷大社的鸟居从山脚一路排到稻荷山顶，数量以万计，因此被称为“千本鸟居”。每座鸟居都由个人或企业捐建，柱身背面写着捐赠者与日期，是日本常见的祈福方式。",
+          "contentEn": "The torii of Fushimi Inari run from the foot of the mountain all the way to the summit — tens of thousands of them, hence the name 'Senbon Torii' (a thousand gates). Each gate is donated by an individual or a company, with the donor's name and date written on the back: a common way of praying for good fortune in Japan."
+        },
+        {
+          "id": "kyoto-fox",
+          "type": "culture",
+          "title": "稻荷神与狐狸",
+          "titleEn": "Inari & the Foxes",
+          "anchor": { "lat": 34.9673, "lng": 135.7728 },
+          "height": 2,
+          "content": "稻荷神主管五谷丰登与商业兴隆。神社里常见狐狸石像，因为狐狸在传说中是稻荷神的使者，嘴里常叼着钥匙、卷轴或宝珠，分别象征粮仓、经卷与财富。",
+          "contentEn": "Inari is the deity of rice harvests and prosperous business. Fox statues are common at the shrine because foxes are believed to be Inari's messengers; they often carry a key, a scroll or a jewel in their mouths, symbolising the rice storehouse, scriptures and wealth."
+        }
+      ]
+    },
+    {
+      "id": "taipei",
+      "name": "台北 · 台北 101",
+      "nameEn": "Taipei · Taipei 101",
+      "region": "台北 · 台湾",
+      "regionEn": "Taipei · Taiwan",
+      "lat": 25.0339,
+      "lng": 121.5645,
+      "landmark": { "lat": 25.0339, "lng": 121.5645 },
+      "sv": { "pitch": 18, "zoom": 1 },
+      "intro": "形似竹节的摩天楼，曾是世界第一高楼。",
+      "introEn": "A bamboo-like skyscraper that was once the world's tallest building.",
+      "hotspots": [
+        {
+          "id": "taipei-101",
+          "type": "culture",
+          "title": "台北 101",
+          "titleEn": "Taipei 101",
+          "anchor": { "lat": 25.0339, "lng": 121.5645 },
+          "height": 30,
+          "content": "台北 101 高 508 米，2004 年落成时是世界第一高楼。楼身分为八段，取“八”的吉祥寓意，外形像竹节或宝塔。楼内挂着一颗巨大的调谐质块阻尼器，用来减少台风与地震带来的晃动。",
+          "contentEn": "Taipei 101 is 508 m tall and was the world's tallest building when it opened in 2004. Its shaft is divided into eight sections — eight being an auspicious number — giving it the look of bamboo or a pagoda. A huge tuned mass damper hangs inside to reduce sway from typhoons and earthquakes."
+        },
+        {
+          "id": "taipei-xinyi",
+          "type": "culture",
+          "title": "信义商圈",
+          "titleEn": "Xinyi District",
+          "anchor": { "lat": 25.036, "lng": 121.567 },
+          "height": 30,
+          "content": "台北 101 所在的信义商圈是台北最密集的百货与办公区，由一片老眷村与农田改造而来。跨年夜这里会挤满人，只为看 101 的烟火从楼身一层层绽放。",
+          "contentEn": "The Xinyi district around Taipei 101 is the city's densest cluster of department stores and offices, built over former military-village housing and farmland. On New Year's Eve it fills with crowds watching fireworks burst from the tower section by section."
+        }
+      ]
+    },
+    {
+      "id": "hongkong-tst",
+      "name": "香港 · 尖沙咀海滨",
+      "nameEn": "Hong Kong · Tsim Sha Tsui Waterfront",
+      "region": "香港",
+      "regionEn": "Hong Kong",
+      "lat": 22.293,
+      "lng": 114.1718,
+      "landmark": { "lat": 22.285, "lng": 114.1595 },
+      "sv": { "pitch": 5, "zoom": 1 },
+      "intro": "隔着维多利亚港，正对港岛的中环天际线。",
+      "introEn": "Across Victoria Harbour, looking straight at the Central skyline on Hong Kong Island.",
+      "hotspots": [
+        {
+          "id": "hk-harbour",
+          "type": "culture",
+          "title": "维多利亚港",
+          "titleEn": "Victoria Harbour",
+          "anchor": { "lat": 22.285, "lng": 114.1595 },
+          "height": 200,
+          "content": "维多利亚港是位于香港岛与九龙半岛之间的天然深水港，名字来自维多利亚女王。港阔水深，是世界少有的天然良港。每晚的“幻彩咏香江”灯光秀由两岸高楼共同参与，被列入吉尼斯世界纪录。",
+          "contentEn": "Victoria Harbour is the natural deep-water port between Hong Kong Island and the Kowloon Peninsula, named after Queen Victoria. Wide and deep, it is one of the world's finest natural harbours. Every night the 'A Symphony of Lights' show is performed by skyscrapers on both shores and is listed in the Guinness World Records."
+        },
+        {
+          "id": "hk-clocktower",
+          "type": "culture",
+          "title": "尖沙咀钟楼",
+          "titleEn": "Tsim Sha Tsui Clock Tower",
+          "anchor": { "lat": 22.2937, "lng": 114.1694 },
+          "height": 40,
+          "content": "尖沙咀钟楼高 44 米，建于 1915 年，是九广铁路旧尖沙咀总站唯一保留下来的建筑。火车总站 1978 年迁走后，钟楼成为海滨的地标，也是不少香港电影的取景地。",
+          "contentEn": "The 44 m clock tower was built in 1915 and is the only surviving part of the old Kowloon–Canton Railway terminus at Tsim Sha Tsui. After the station moved in 1978, the tower became a waterfront landmark and a favourite location for Hong Kong films."
+        }
+      ]
+    },
+    {
+      "id": "central",
+      "name": "香港 · 中环皇后像广场",
+      "nameEn": "Hong Kong · Statue Square",
+      "region": "香港",
+      "regionEn": "Hong Kong",
+      "lat": 22.2817,
+      "lng": 114.1589,
+      "landmark": { "lat": 22.2813, "lng": 114.1596 },
+      "sv": { "pitch": 6, "zoom": 1 },
+      "intro": "被终审法院、汇丰总行与老牌酒店包围的百年广场。",
+      "introEn": "A century-old square framed by the Court of Final Appeal, HSBC and grand old hotels.",
+      "hotspots": [
+        {
+          "id": "hk-cfa",
+          "type": "culture",
+          "title": "终审法院大楼",
+          "titleEn": "Court of Final Appeal",
+          "anchor": { "lat": 22.2813, "lng": 114.1596 },
+          "height": 30,
+          "content": "终审法院大楼建于 1912 年，原为香港最高法院，是一座花岗岩新古典建筑。1997 年后这里成为香港终审法院，楼顶立着蒙眼持剑与天平的正义女神泰美斯雕像，象征法律面前人人平等。",
+          "contentEn": "Built in 1912 as the Supreme Court, this granite neoclassical building became the Court of Final Appeal in 1997. On the roof stands Themis, the blindfolded goddess of justice holding a sword and scales, symbolising equality before the law."
+        },
+        {
+          "id": "hk-hsbc",
+          "type": "culture",
+          "title": "汇丰总行大厦",
+          "titleEn": "HSBC Main Building",
+          "anchor": { "lat": 22.28, "lng": 114.1588 },
+          "height": 120,
+          "content": "汇丰总行大厦由英国建筑师诺曼·福斯特设计，1985 年落成，高约 179 米。它把钢架结构全部露在外面，底层完全架空，当年号称世界最昂贵的建筑之一，也是中环天际线的标志。",
+          "contentEn": "Designed by British architect Norman Foster and completed in 1985, the HSBC Main Building is about 179 m tall. Its steel structure is left fully exposed and the ground floor is raised on columns. Once billed as one of the most expensive buildings in the world, it remains an icon of the Central skyline."
+        }
+      ]
+    },
+    {
+      "id": "reykjavik",
+      "name": "雷克雅未克 · 市中心",
+      "nameEn": "Reykjavík · Downtown",
+      "region": "雷克雅未克 · 冰岛",
+      "regionEn": "Reykjavík · Iceland",
+      "lat": 64.1466,
+      "lng": -21.9426,
+      "landmark": { "lat": 64.1417, "lng": -21.9266 },
+      "sv": { "pitch": 3, "zoom": 1 },
+      "intro": "世界最北的首都，彩色屋顶与玄武岩教堂。",
+      "introEn": "The world's northernmost capital, with colourful roofs and a basalt-column church.",
+      "hotspots": [
+        {
+          "id": "rvk-church",
+          "type": "culture",
+          "title": "哈尔格林姆斯教堂",
+          "titleEn": "Hallgrímskirkja",
+          "anchor": { "lat": 64.1417, "lng": -21.9266 },
+          "height": 50,
+          "content": "哈尔格林姆斯教堂高 74.5 米，是冰岛最高的教堂之一。外观模仿冰岛常见的玄武岩柱状节理，像一排向上生长的石柱。教堂前的雕像纪念的是冰岛探险家莱夫·埃里克松。",
+          "contentEn": "Hallgrímskirkja rises 74.5 m and is one of Iceland's tallest churches. Its facade imitates the basalt columns found across the island, like a row of stone pillars growing upward. The statue in front honours the Icelandic explorer Leif Erikson."
+        }
+      ]
+    }
+  ]
+}

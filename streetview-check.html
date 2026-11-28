@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MapGuessr · Google 街景接入验证</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fbbf24'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23312604'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #060b12;
+      --panel: rgba(16, 26, 40, 0.9);
+      --line: rgba(148, 180, 214, 0.18);
+      --text: #e8f0f9;
+      --dim: #93a8bf;
+      --faint: #6c8098;
+      --accent: #5eead4;
+      --amber: #fbbf24;
+      --danger: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background: radial-gradient(1200px 700px at 15% -10%, rgba(45, 212, 191, 0.12), transparent 60%), var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      font-size: 14px;
+    }
+    header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 20px; border-bottom: 1px solid var(--line);
+    }
+    .mark {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      font-weight: 800; color: #04231f;
+      background: linear-gradient(145deg, #7ff5e0, #2dd4bf 55%, #14b8a6);
+    }
+    h1 { font-size: 16px; margin: 0; }
+    header p { margin: 2px 0 0; font-size: 11px; color: var(--faint); }
+    header a {
+      margin-left: auto; color: var(--dim); text-decoration: none;
+      border: 1px solid var(--line); padding: 7px 12px; border-radius: 9px;
+    }
+    header a:hover { color: var(--text); border-color: var(--accent); }
+
+    main { padding: 16px; display: grid; gap: 14px; grid-template-columns: 1fr 320px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+
+    .setup {
+      grid-column: 1 / -1;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    }
+    .setup input {
+      flex: 1; min-width: 240px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: #0a1420; color: var(--text);
+      font: inherit; font-size: 13px;
+    }
+    .setup button {
+      padding: 10px 18px; border: none; border-radius: 10px; font-weight: 700;
+      color: #04231f; background: linear-gradient(140deg, #7ff5e0, #2dd4bf 60%, #0d9488);
+      cursor: pointer;
+    }
+    .setup .hint { width: 100%; color: var(--faint); font-size: 12px; line-height: 1.7; }
+    .setup .hint code { color: var(--dim); background: rgba(148,180,214,.1); padding: 1px 5px; border-radius: 4px; }
+
+    .viewer {
+      position: relative; min-height: 460px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line); background: #0a1420;
+    }
+    #pano { position: absolute; inset: 0; }
+    .placeholder {
+      position: absolute; inset: 0; display: grid; place-content: center; gap: 8px;
+      text-align: center; color: var(--faint); font-size: 13px; line-height: 1.8; padding: 24px;
+    }
+
+    aside { display: flex; flex-direction: column; gap: 10px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+    .card h2 { font-size: 13px; margin: 0 0 10px; color: var(--dim); font-weight: 600; letter-spacing: .4px; }
+    .spots { display: flex; flex-direction: column; gap: 6px; }
+    .spot {
+      text-align: left; padding: 9px 11px; border-radius: 9px; cursor: pointer;
+      border: 1px solid var(--line); background: rgba(10, 18, 30, .6); color: var(--text);
+    }
+    .spot:hover { border-color: var(--accent); }
+    .spot b { display: block; font-size: 13px; }
+    .spot span { font-size: 11px; color: var(--faint); }
+    .spot .badge { color: var(--amber); font-size: 10px; margin-left: 6px; }
+
+    .info dl { margin: 0; display: grid; grid-template-columns: 78px 1fr; gap: 6px 8px; font-size: 12px; }
+    .info dt { color: var(--faint); }
+    .info dd { margin: 0; color: var(--text); word-break: break-all; }
+    .info .ok { color: #6ee7b7; }
+    .info .no { color: var(--danger); }
+
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    .actions button {
+      flex: 1; padding: 9px; border-radius: 9px; border: 1px solid var(--line);
+      background: rgba(10, 18, 30, .7); color: var(--text); cursor: pointer;
+    }
+    .actions button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .actions button:disabled { opacity: .4; cursor: default; }
+
+    .status { margin-top: 10px; font-size: 12px; line-height: 1.7; }
+    .status.err { color: var(--danger); }
+    .status.ok { color: #6ee7b7; }
+    .note { font-size: 11px; color: var(--faint); line-height: 1.8; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="mark">MG</span>
+    <div>
+      <h1>Google 街景接入验证</h1>
+      <p>仅用于确认 API Key、覆盖范围与连续前进能力，不影响现有游戏</p>
+    </div>
+    <a href="index.html">返回首页</a>
+  </header>
+
+  <main>
+    <section class="setup">
+      <input id="key" type="password" placeholder="粘贴 Google Maps API Key（需启用 Maps JavaScript API）" autocomplete="off">
+      <button id="load" type="button">加载街景</button>
+      <p class="hint">
+        Key 只存在本机浏览器 localStorage，不会上传。建议在 Cloud Console 给 Key 加 HTTP 来源限制：
+        本地 <code>http://127.0.0.1:8123/*</code>、<code>http://localhost:8123/*</code>；
+        部署到 GitHub Pages 后加 <code>https://你的用户名.github.io/*</code>（不要带仓库路径，浏览器跨域请求会去掉路径）。
+        并只启用 Maps JavaScript API。每月前 5,000 次动态街景加载免费。
+      </p>
+    </section>
+
+    <section class="viewer">
+      <div id="pano"></div>
+      <div class="placeholder" id="placeholder">
+        输入 API Key 后点「加载街景」<br>
+        如果提示无法访问 maps.googleapis.com，说明当前网络不在香港/境外。
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>测试点位</h2>
+        <div class="spots" id="spots"></div>
+      </div>
+
+      <div class="card info">
+        <h2>当前全景</h2>
+        <dl>
+          <dt>状态</dt><dd id="i-status">未加载</dd>
+          <dt>地点</dt><dd id="i-desc">—</dd>
+          <dt>Pano ID</dt><dd id="i-pano">—</dd>
+          <dt>可前进方向</dt><dd id="i-links">—</dd>
+          <dt>朝向</dt><dd id="i-pov">—</dd>
+          <dt>拍摄时间</dt><dd id="i-time">—</dd>
+          <dt>坐标</dt><dd id="i-latlng">—</dd>
+        </dl>
+        <div class="actions">
+          <button id="step" type="button" disabled>沿箭头前进</button>
+          <button id="random" type="button" disabled>随机换点</button>
+        </div>
+        <p class="status" id="status"></p>
+      </div>
+
+      <p class="note">
+        「沿箭头前进」会连续跳到相邻全景，用来验证是否真的能像 GeoGuessr 一样走动；
+        每一次加载都会计入 5,000 次/月的免费额度。
+      </p>
+    </aside>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const KEY_STORE = 'mg_gmaps_key';
+
+    const SPOTS = [
+      { name: '香港 · 尖沙咀海滨', region: '香港', lat: 22.2930, lng: 114.1718, heading: 0 },
+      { name: '香港 · 中环皇后像广场', region: '香港', lat: 22.2817, lng: 114.1589, heading: 0 },
+      { name: '台北 · 101', region: '台湾', lat: 25.0339, lng: 121.5645, heading: 0 },
+      { name: '京都 · 伏见稻荷', region: '日本', lat: 34.9671, lng: 135.7727, heading: 0 },
+      { name: '威尼斯 · 圣马可广场', region: '意大利', lat: 45.4341, lng: 12.3388, heading: 0 },
+      { name: '罗马 · 斗兽场', region: '意大利', lat: 41.8902, lng: 12.4922, heading: 0 },
+      { name: '巴黎 · 埃菲尔铁塔', region: '法国', lat: 48.8584, lng: 2.2945, heading: 0 },
+      { name: '雷克雅未克 · 市中心', region: '冰岛', lat: 64.1466, lng: -21.9426, heading: 0 },
+    ];
+
+    let panorama = null;
+    let service = null;
+    let currentSpot = null;
+    let apiReady = false;
+
+    const setStatus = (text, kind = '') => {
+      const el = $('status');
+      el.textContent = text;
+      el.className = `status ${kind}`;
+    };
+
+    function loadApi(key) {
+      return new Promise((resolve, reject) => {
+        if (window.google && google.maps && google.maps.StreetViewPanorama) {
+          resolve();
+          return;
+        }
+        window.__mgMapsReady = () => resolve();
+        window.gm_authFailure = () => reject(new Error('Key 被拒绝：请确认已启用 Maps JavaScript API、结算账号有效，且 Key 的来源限制允许当前地址。'));
+        const s = document.createElement('script');
+        s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&language=zh-CN&region=HK&callback=__mgMapsReady`;
+        s.async = true;
+        s.onerror = () => reject(new Error('Google 脚本加载失败：当前网络可能无法访问 maps.googleapis.com（需要香港/境外网络）。'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function initViewer() {
+      const host = $('pano');
+      $('placeholder').style.display = 'none';
+      panorama = new google.maps.StreetViewPanorama(host, {
+        position: { lat: SPOTS[0].lat, lng: SPOTS[0].lng },
+        pov: { heading: 0, pitch: 0 },
+        zoom: 1,
+        motionTracking: false,
+        fullscreenControl: false,
+        addressControl: true,
+        showRoadLabels: true,
+        linksControl: true,
+        panControl: true,
+        enableCloseButton: false,
+      });
+      service = new google.maps.StreetViewService();
+
+      panorama.addListener('pano_changed', () => {
+        if (!panorama.getPano()) return;
+        const links = panorama.getLinks() || [];
+        $('i-pano').textContent = panorama.getPano();
+        $('i-links').textContent = `${links.length} 个方向`;
+        $('step').disabled = links.length === 0;
+        const pos = panorama.getPosition();
+        if (pos) $('i-latlng').textContent = `${pos.lat().toFixed(5)}, ${pos.lng().toFixed(5)}`;
+      });
+      panorama.addListener('pov_changed', () => {
+        const p = panorama.getPov();
+        $('i-pov').textContent = `heading ${Math.round(p.heading)}° · pitch ${Math.round(p.pitch)}°`;
+      });
+    }
+
+    function showSpot(spot) {
+      currentSpot = spot;
+      if (!service || !panorama) return;
+      $('i-status').textContent = '查询中…';
+      $('i-status').className = '';
+      setStatus(`正在查询 ${spot.name} 的街景覆盖…`);
+      service.getPanorama(
+        {
+          location: { lat: spot.lat, lng: spot.lng },
+          radius: 120,
+          source: google.maps.StreetViewSource.OUTDOOR,
+        },
+        (data, status) => {
+          if (status === 'OK' && data && data.location) {
+            const loc = data.location;
+            $('i-status').textContent = '有街景覆盖';
+            $('i-status').className = 'ok';
+            $('i-desc').textContent = loc.description || spot.name;
+            $('i-time').textContent = loc.time ? new Date(Number(loc.time)).toLocaleDateString('zh-CN') : '未知';
+            $('i-latlng').textContent = `${loc.latLng.lat().toFixed(5)}, ${loc.latLng.lng().toFixed(5)}`;
+            panorama.setPano(loc.pano);
+            panorama.setPov({ heading: spot.heading || 0, pitch: 0 });
+            panorama.setVisible(true);
+            setStatus(`已加载：${spot.name}。可以拖动环视，点地图上的白色箭头或下方按钮测试连续前进。`, 'ok');
+            $('step').disabled = false;
+            $('random').disabled = false;
+          } else {
+            $('i-status').textContent = `无街景（${status}）`;
+            $('i-status').className = 'no';
+            $('i-desc').textContent = '该坐标附近没有可用全景';
+            $('i-pano').textContent = '—';
+            $('i-links').textContent = '—';
+            $('i-time').textContent = '—';
+            setStatus(`${spot.name} 没有街景覆盖，换一个点位试试。`, 'err');
+          }
+        },
+      );
+    }
+
+    function stepForward() {
+      if (!panorama) return;
+      const links = panorama.getLinks() || [];
+      if (!links.length) {
+        setStatus('当前全景没有可前进的方向，这里就是覆盖边缘。', 'err');
+        return;
+      }
+      panorama.setPano(links[0].pano);
+      setStatus(`已前进到相邻全景（${links[0].description || '街道'}）。可继续点击。`);
+    }
+
+    function randomSpot() {
+      const spot = SPOTS[Math.floor(Math.random() * SPOTS.length)];
+      showSpot(spot);
+      renderSpots();
+    }
+
+    function renderSpots() {
+      const box = $('spots');
+      box.innerHTML = '';
+      SPOTS.forEach((spot) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spot';
+        btn.innerHTML = `<b>${spot.name}</b><span>${spot.region} · ${spot.lat.toFixed(3)}, ${spot.lng.toFixed(3)}</span>`;
+        btn.addEventListener('click', () => showSpot(spot));
+        box.appendChild(btn);
+      });
+    }
+
+    async function start() {
+      const key = $('key').value.trim() || new URLSearchParams(location.search).get('key') || localStorage.getItem(KEY_STORE) || '';
+      if (!key) {
+        setStatus('请先填写 API Key。', 'err');
+        $('key').focus();
+        return;
+      }
+      localStorage.setItem(KEY_STORE, key);
+      $('load').disabled = true;
+      $('load').textContent = '加载中…';
+      setStatus('正在加载 Google Maps JavaScript API…');
+      try {
+        await loadApi(key);
+        apiReady = true;
+        initViewer();
+        renderSpots();
+        showSpot(SPOTS[0]);
+        $('load').textContent = '重新加载';
+      } catch (err) {
+        console.error(err);
+        setStatus(err.message, 'err');
+        $('load').textContent = '重试';
+      } finally {
+        $('load').disabled = false;
+      }
+    }
+
+    $('key').value = localStorage.getItem(KEY_STORE) || '';
+    $('load').addEventListener('click', start);
+    $('step').addEventListener('click', stepForward);
+    $('random').addEventListener('click', randomSpot);
+    renderSpots();
+    if (new URLSearchParams(location.search).get('key')) start();
+  </script>
+</body>
+</html>

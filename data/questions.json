@@ -1,0 +1,246 @@
+{
+  "version": 5,
+  "note": "街景问答题库，中英双语。每题挂在 location 上；choices[answer] 为正确项，choicesEn 与 choices 顺序一致，运行时选项会洗牌。",
+  "questions": [
+    {
+      "location": "paris",
+      "question": "画面里的铁塔是为哪一届世界博览会而建？",
+      "questionEn": "Which World's Fair was the tower in the picture built for?",
+      "choices": ["1889 年巴黎世界博览会", "1900 年巴黎世界博览会", "1851 年伦敦世界博览会", "1893 年芝加哥世界博览会"],
+      "choicesEn": ["The 1889 Paris World's Fair", "The 1900 Paris World's Fair", "The 1851 London Great Exhibition", "The 1893 Chicago World's Fair"],
+      "answer": 0,
+      "explain": "埃菲尔铁塔是 1889 年巴黎世博会的入口拱门，由古斯塔夫·埃菲尔的事务所设计建造，高约 330 米。",
+      "explainEn": "The Eiffel Tower was the gateway arch of the 1889 Paris World's Fair, designed and built by Gustave Eiffel's firm, and is about 330 m tall."
+    },
+    {
+      "location": "paris",
+      "question": "埃菲尔铁塔最初只是临时建筑，后来为什么被保留下来？",
+      "questionEn": "The tower was originally temporary. Why was it kept?",
+      "choices": ["塔顶的无线电天线有军事与广播价值", "被作家联名请愿保留", "成了收费观光电梯", "地基本身无法拆除"],
+      "choicesEn": ["Its top antenna was valuable for military and broadcast use", "Writers petitioned to save it", "It became a paid tourist lift", "Its foundations could not be removed"],
+      "answer": 0,
+      "explain": "铁塔原计划 20 年后拆除，但塔顶适合架设无线电天线，在军事通信与广播上很有价值，因此被保留至今。",
+      "explainEn": "The tower was meant to be demolished after 20 years, but its top was ideal for radio antennas, valuable for military communication and broadcasting, so it was kept."
+    },
+    {
+      "location": "paris",
+      "question": "铁塔脚下流过的这条河是？",
+      "questionEn": "What is the river at the foot of the tower?",
+      "choices": ["塞纳河", "卢瓦尔河", "罗讷河", "莱茵河"],
+      "choicesEn": ["The Seine", "The Loire", "The Rhône", "The Rhine"],
+      "answer": 0,
+      "explain": "塞纳河自东向西穿过巴黎，把城市分为左右两岸，河岸码头已被列入世界遗产。",
+      "explainEn": "The Seine crosses Paris from east to west, dividing the city into the Left and Right Banks; its quays are a World Heritage site."
+    },
+    {
+      "location": "rome",
+      "question": "图中这座巨大的圆形竞技场叫什么？",
+      "questionEn": "What is this huge circular arena called?",
+      "choices": ["罗马斗兽场", "万神殿", "卡拉卡拉浴场", "图拉真广场"],
+      "choicesEn": ["The Colosseum", "The Pantheon", "The Baths of Caracalla", "Trajan's Forum"],
+      "answer": 0,
+      "explain": "罗马斗兽场建于公元 72–80 年，原名弗拉维圆形剧场，是古罗马最大的竞技场。",
+      "explainEn": "Built in AD 72–80 as the Flavian Amphitheatre, the Colosseum was the largest arena in ancient Rome."
+    },
+    {
+      "location": "rome",
+      "question": "斗兽场在古罗马时期主要用来举办什么？",
+      "questionEn": "What was the Colosseum mainly used for in ancient Rome?",
+      "choices": ["角斗与斗兽表演", "奥林匹克田径赛", "元老院辩论", "基督教弥撒"],
+      "choicesEn": ["Gladiator and wild-animal shows", "Olympic athletics", "Senate debates", "Christian mass"],
+      "answer": 0,
+      "explain": "这里曾举行角斗士格斗、斗兽与模拟海战，可容纳约五万观众，地下有运送野兽的通道和升降装置。",
+      "explainEn": "It hosted gladiator fights, wild-animal shows and mock sea battles for about 50,000 spectators, with underground passages and lifts for the animals."
+    },
+    {
+      "location": "rome",
+      "question": "斗兽场西侧那座拱门是为纪念谁而建？",
+      "questionEn": "The arch west of the Colosseum commemorates which emperor?",
+      "choices": ["君士坦丁大帝", "凯撒", "奥古斯都", "图拉真"],
+      "choicesEn": ["Constantine the Great", "Julius Caesar", "Augustus", "Trajan"],
+      "answer": 0,
+      "explain": "君士坦丁凯旋门建于公元 315 年，纪念米尔维安桥战役的胜利，拱门浮雕有不少是从更早的纪念建筑上拆来重用的。",
+      "explainEn": "The Arch of Constantine was built in AD 315 to mark the victory at the Milvian Bridge; many reliefs were reused from earlier monuments."
+    },
+    {
+      "location": "venice",
+      "question": "在威尼斯，人们日常出行最主要的交通工具是什么？",
+      "questionEn": "What is the main way people get around Venice?",
+      "choices": ["船只", "地铁", "有轨电车", "汽车"],
+      "choicesEn": ["Boats", "Metro", "Trams", "Cars"],
+      "answer": 0,
+      "explain": "威尼斯由 118 个小岛组成，运河就是街道，水上巴士、贡多拉和私家小船代替了汽车。",
+      "explainEn": "Venice is made up of 118 small islands; its canals are the streets, so water buses, gondolas and private boats replace cars."
+    },
+    {
+      "location": "venice",
+      "question": "画面里这座带金色马赛克穹顶的教堂是？",
+      "questionEn": "Which church has the golden mosaic domes in the picture?",
+      "choices": ["圣马可大教堂", "圣母百花大教堂", "圣彼得大教堂", "米兰大教堂"],
+      "choicesEn": ["St Mark's Basilica", "Florence Cathedral", "St Peter's Basilica", "Milan Cathedral"],
+      "answer": 0,
+      "explain": "圣马可大教堂融合拜占庭、哥特与文艺复兴风格，长期作为威尼斯共和国的国家教堂，里面安放着圣马可的遗骨。",
+      "explainEn": "St Mark's Basilica blends Byzantine, Gothic and Renaissance styles and long served as the Venetian Republic's state church; it holds the relics of St Mark."
+    },
+    {
+      "location": "venice",
+      "question": "广场上这座高约 99 米的红砖塔是？",
+      "questionEn": "What is the red-brick tower about 99 m tall on the square?",
+      "choices": ["圣马可钟楼", "比萨斜塔", "乔托钟楼", "锡耶纳钟楼"],
+      "choicesEn": ["St Mark's Campanile", "The Leaning Tower of Pisa", "Giotto's Campanile", "Siena's tower"],
+      "answer": 0,
+      "explain": "圣马可钟楼建于 12 世纪，1902 年曾整体倒塌，之后按原样重建，是威尼斯少数可以登顶的观景塔。",
+      "explainEn": "St Mark's Campanile dates from the 12th century, collapsed completely in 1902 and was rebuilt as before; it is one of the few Venetian towers you can climb."
+    },
+    {
+      "location": "kyoto",
+      "question": "画面里成排的朱红色建筑叫什么？",
+      "questionEn": "What are these rows of vermilion structures called?",
+      "choices": ["鸟居", "石灯笼", "经幢", "牌坊"],
+      "choicesEn": ["Torii gates", "Stone lanterns", "Sutra pillars", "Paifang arches"],
+      "answer": 0,
+      "explain": "鸟居是神道中区分神域与人间的门。伏见稻荷大社的鸟居从山脚排到山顶，数量以万计，被称为“千本鸟居”。",
+      "explainEn": "Torii mark the boundary between the sacred and the everyday. At Fushimi Inari they run from the foot to the summit — tens of thousands of them, known as 'Senbon Torii'."
+    },
+    {
+      "location": "kyoto",
+      "question": "伏见稻荷大社供奉的稻荷神，主要掌管什么？",
+      "questionEn": "Inari, worshipped at Fushimi Inari, is mainly the deity of what?",
+      "choices": ["五谷丰登与商业兴隆", "海上航行安全", "战争胜负", "学业考试"],
+      "choicesEn": ["Rice harvests and prosperous business", "Safe sea voyages", "Victory in war", "Academic exams"],
+      "answer": 0,
+      "explain": "稻荷神主管五谷丰登与商业兴隆，因此日本各地企业常来捐建鸟居祈福。",
+      "explainEn": "Inari governs rice harvests and business prosperity, so companies across Japan donate torii here to pray for good fortune."
+    },
+    {
+      "location": "kyoto",
+      "question": "神社里常见的狐狸石像，在传说中是什么身份？",
+      "questionEn": "In legend, what role do the fox statues play?",
+      "choices": ["稻荷神的使者", "守护皇室的武士", "航海者的向导", "山神的坐骑"],
+      "choicesEn": ["Messengers of Inari", "Warriors guarding the imperial family", "Guides for sailors", "Mounts of the mountain god"],
+      "answer": 0,
+      "explain": "狐狸是稻荷神的使者，石像嘴里常叼着钥匙、卷轴或宝珠，分别象征粮仓、经卷与财富。",
+      "explainEn": "Foxes are Inari's messengers; the statues often carry a key, a scroll or a jewel, symbolising the storehouse, scriptures and wealth."
+    },
+    {
+      "location": "taipei",
+      "question": "画面中这座外形像竹节的摩天楼是？",
+      "questionEn": "What is this bamboo-like skyscraper?",
+      "choices": ["台北 101", "上海中心大厦", "平安金融中心", "东京晴空塔"],
+      "choicesEn": ["Taipei 101", "Shanghai Tower", "Ping An Finance Centre", "Tokyo Skytree"],
+      "answer": 0,
+      "explain": "台北 101 高 508 米，2004 年落成时是世界第一高楼，楼身分八段，取“八”的吉祥寓意。",
+      "explainEn": "Taipei 101 is 508 m tall and was the world's tallest building when it opened in 2004; its shaft has eight sections, eight being an auspicious number."
+    },
+    {
+      "location": "taipei",
+      "question": "台北 101 楼内挂着一颗巨大的球体，作用是什么？",
+      "questionEn": "What is the huge sphere hanging inside Taipei 101 for?",
+      "choices": ["减少台风与地震带来的晃动", "发电", "储水", "作为观景球舱"],
+      "choicesEn": ["Reducing sway from typhoons and earthquakes", "Generating power", "Storing water", "An observation pod"],
+      "answer": 0,
+      "explain": "那是调谐质块阻尼器，重达数百吨，用来抵消强风与地震引起的摆动，让高楼更稳定。",
+      "explainEn": "It is a tuned mass damper weighing hundreds of tonnes, counteracting sway from strong winds and earthquakes to keep the tower stable."
+    },
+    {
+      "location": "taipei",
+      "question": "台北 101 位于哪座城市？",
+      "questionEn": "Which city is Taipei 101 in?",
+      "choices": ["台北", "高雄", "台中", "台南"],
+      "choicesEn": ["Taipei", "Kaohsiung", "Taichung", "Tainan"],
+      "answer": 0,
+      "explain": "台北 101 位于台北市信义区，是当地最醒目的地标，跨年夜这里会挤满看烟火的人。",
+      "explainEn": "Taipei 101 stands in Xinyi District, Taipei — the city's most recognisable landmark, and packed with fireworks-watchers on New Year's Eve."
+    },
+    {
+      "location": "hongkong-tst",
+      "question": "画面中这片水域是？",
+      "questionEn": "What is this body of water?",
+      "choices": ["维多利亚港", "珠江口", "南中国海", "深圳湾"],
+      "choicesEn": ["Victoria Harbour", "The Pearl River estuary", "The South China Sea", "Shenzhen Bay"],
+      "answer": 0,
+      "explain": "维多利亚港位于香港岛与九龙半岛之间，是天然深水港，名字来自维多利亚女王。",
+      "explainEn": "Victoria Harbour lies between Hong Kong Island and Kowloon; it is a natural deep-water port named after Queen Victoria."
+    },
+    {
+      "location": "hongkong-tst",
+      "question": "对岸港岛天际线里，楼顶呈阶梯状收分的高楼是？",
+      "questionEn": "Which stepped-top tower stands in the skyline across the harbour?",
+      "choices": ["国际金融中心", "中银大厦", "汇丰总行大厦", "中环中心"],
+      "choicesEn": ["Two International Finance Centre", "Bank of China Tower", "HSBC Main Building", "The Center"],
+      "answer": 0,
+      "explain": "国际金融中心二期高 415 米，是香港最高的建筑之一，垂直线条与顶部灯光在维港对岸清晰可见。",
+      "explainEn": "Two IFC is 415 m tall, one of Hong Kong's tallest buildings; its vertical lines and crown lighting are clearly visible across the harbour."
+    },
+    {
+      "location": "hongkong-tst",
+      "question": "海滨这座红砖钟楼来自哪座已迁走的建筑？",
+      "questionEn": "Which demolished building did the red-brick clock tower belong to?",
+      "choices": ["九广铁路旧尖沙咀总站", "天星码头", "旧水警总部", "九龙城寨"],
+      "choicesEn": ["The old Kowloon–Canton Railway terminus", "The Star Ferry Pier", "The old Marine Police HQ", "Kowloon Walled City"],
+      "answer": 0,
+      "explain": "尖沙咀钟楼建于 1915 年，是九广铁路旧尖沙咀总站唯一保留下来的建筑，总站 1978 年迁走后成为海滨地标。",
+      "explainEn": "Built in 1915, the clock tower is the only surviving part of the old Kowloon–Canton Railway terminus; after the station moved in 1978 it became a waterfront landmark."
+    },
+    {
+      "location": "central",
+      "question": "画面里这座花岗岩建筑现在是什么机构？",
+      "questionEn": "What institution occupies this granite building today?",
+      "choices": ["香港终审法院", "立法会综合大楼", "礼宾府", "香港大会堂"],
+      "choicesEn": ["Hong Kong Court of Final Appeal", "Legislative Council Complex", "Government House", "Hong Kong City Hall"],
+      "answer": 0,
+      "explain": "终审法院大楼建于 1912 年，原为香港最高法院，1997 年后成为终审法院；楼顶立着蒙眼持剑与天平的正义女神泰美斯。",
+      "explainEn": "Built in 1912 as the Supreme Court, the building became the Court of Final Appeal in 1997; Themis, the blindfolded goddess with sword and scales, stands on the roof."
+    },
+    {
+      "location": "central",
+      "question": "广场旁那座外露钢架的摩天楼由哪位建筑师设计？",
+      "questionEn": "Who designed the steel-framed skyscraper beside the square?",
+      "choices": ["诺曼·福斯特", "贝聿铭", "扎哈·哈迪德", "安藤忠雄"],
+      "choicesEn": ["Norman Foster", "I. M. Pei", "Zaha Hadid", "Tadao Ando"],
+      "answer": 0,
+      "explain": "汇丰总行大厦 1985 年落成，高约 179 米，把钢架结构全部露在外面、底层架空，是中环天际线的标志。",
+      "explainEn": "The HSBC Main Building opened in 1985, about 179 m tall, with its steel frame fully exposed and the ground floor raised on columns — an icon of the Central skyline."
+    },
+    {
+      "location": "central",
+      "question": "皇后像广场位于香港岛的哪个区域？",
+      "questionEn": "Statue Square is in which part of Hong Kong Island?",
+      "choices": ["中环", "湾仔", "铜锣湾", "上环"],
+      "choicesEn": ["Central", "Wan Chai", "Causeway Bay", "Sheung Wan"],
+      "answer": 0,
+      "explain": "广场在中环核心，周围是终审法院、汇丰总行大厦与文华东方酒店，是香港开埠早期的公共空间。",
+      "explainEn": "The square sits in the heart of Central, surrounded by the Court of Final Appeal, HSBC and the Mandarin Oriental; it is one of Hong Kong's earliest public spaces."
+    },
+    {
+      "location": "reykjavik",
+      "question": "画面里这座外形像玄武岩柱的教堂是？",
+      "questionEn": "What is this church shaped like basalt columns?",
+      "choices": ["哈尔格林姆斯教堂", "尼达洛斯主教座堂", "赫尔辛基大教堂", "卑尔根主教座堂"],
+      "choicesEn": ["Hallgrímskirkja", "Nidaros Cathedral", "Helsinki Cathedral", "Bergen Cathedral"],
+      "answer": 0,
+      "explain": "哈尔格林姆斯教堂高 74.5 米，外观模仿冰岛常见的玄武岩柱状节理，是雷克雅未克最醒目的地标。",
+      "explainEn": "Hallgrímskirkja is 74.5 m tall and imitates Iceland's basalt columns; it is Reykjavík's most recognisable landmark."
+    },
+    {
+      "location": "reykjavik",
+      "question": "雷克雅未克这个名字的意思是什么？",
+      "questionEn": "What does the name 'Reykjavík' mean?",
+      "choices": ["烟雾海湾", "冰封港口", "极光之城", "火山脚下"],
+      "choicesEn": ["Smoky Bay", "Frozen Harbour", "City of Northern Lights", "Foot of the Volcano"],
+      "answer": 0,
+      "explain": "“雷克雅未克”意为“烟雾海湾”，来自早期定居者看到地热冒出的水汽，如今城市供暖几乎全靠地热。",
+      "explainEn": "'Reykjavík' means 'Smoky Bay', after the steam rising from geothermal springs that early settlers saw; today the city is heated almost entirely by geothermal energy."
+    },
+    {
+      "location": "reykjavik",
+      "question": "雷克雅未克是世界最北的什么？",
+      "questionEn": "Reykjavík is the world's northernmost what?",
+      "choices": ["主权国家首都", "国际机场", "火山", "冰川"],
+      "choicesEn": ["Capital of a sovereign state", "International airport", "Volcano", "Glacier"],
+      "answer": 0,
+      "explain": "雷克雅未克位于北纬 64° 左右，是世界最北的主权国家首都，冬季日照很短，夏季则有极昼。",
+      "explainEn": "At about 64°N, Reykjavík is the world's northernmost capital of a sovereign state; winters have very short days and summers bring midnight sun."
+    }
+  ]
+}

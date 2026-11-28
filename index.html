@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-title="doc.home">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MapGuessr · 选择游戏模式</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2304231f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-body">
+  <main class="home">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="zh">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+
+    <header class="home-head">
+      <span class="brand-mark home-mark">MG</span>
+      <h1>MapGuessr</h1>
+      <p data-i18n="home.tagline">用真实 360° 全景环游世界 · 地理探索小游戏</p>
+    </header>
+
+    <div class="mode-grid">
+      <a class="mode-card" href="guess.html">
+        <div class="mode-cover">
+          <img src="assets/panoramas/venice/n1.jpg" alt="威尼斯实景全景" data-i18n-alt="home.coverAlt1">
+          <span class="mode-tag" data-i18n="home.modeTag1">模式一</span>
+        </div>
+        <div class="mode-body">
+          <h2 data-i18n="home.modeTitle1">全景猜地点</h2>
+          <p data-i18n="home.modeDesc1">像 GeoGuessr 一样，在真实街景里环视观察，然后在可缩放的 OpenStreetMap 上标出你认为的位置。</p>
+          <ul>
+            <li data-i18n="home.modeLi11">每局随机抽取 5 个境外街景地点</li>
+            <li data-i18n="home.modeLi12">拖动环视，点地面箭头可沿街前行</li>
+            <li data-i18n="home.modeLi13">画面里的金色光标可点开文化科普</li>
+            <li data-i18n="home.modeLi14">可缩放的 OpenStreetMap 地图定位</li>
+          </ul>
+          <span class="primary-btn mode-btn" data-i18n="home.modeBtn1">开始探索</span>
+        </div>
+      </a>
+
+      <a class="mode-card" href="quiz.html">
+        <div class="mode-cover">
+          <img src="assets/panoramas/kyoto.jpg" alt="京都实景全景" data-i18n-alt="home.coverAlt2">
+          <span class="mode-tag amber" data-i18n="home.modeTag2">模式二</span>
+        </div>
+        <div class="mode-body">
+          <h2 data-i18n="home.modeTitle2">实景问答</h2>
+          <p data-i18n="home.modeDesc2">看着同一张真实全景回答地理四选一：认地标、辨城市、了解背后的文化知识。</p>
+          <ul>
+            <li data-i18n="home.modeLi21">每局 8 题，覆盖 8 个实景地点</li>
+            <li data-i18n="home.modeLi22">每个地点随机抽题，选项顺序随机</li>
+            <li data-i18n="home.modeLi23">答完即时显示解析，结算页逐题回顾</li>
+            <li data-i18n="home.modeLi24">答对每题 +100 分</li>
+          </ul>
+          <span class="primary-btn mode-btn amber-btn" data-i18n="home.modeBtn2">开始答题</span>
+        </div>
+      </a>
+    </div>
+
+    <footer class="home-foot">
+      <span data-i18n="home.foot1">8 处境外街景 · 无倒计时，慢慢玩</span><br>
+      <span data-i18n="home.foot2">全景：Google 街景（首次进入需填入自己的 Maps API Key）· 地图：OpenStreetMap · 小组作业原型</span>
+    </footer>
+  </main>
+
+  <script type="module" src="js/home.js?v=10"></script>
+</body>
+</html>

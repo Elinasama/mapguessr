@@ -1,0 +1,18 @@
+# 本地调试截图 / 分享打包产物（体积大，且可能含调试信息）
+/.screenshots/
+/.trae-html-share-packages/
+
+# 本地配置与密钥，绝不提交
+.env
+.env.*
+*.local
+config.local.js
+*.key
+*.pem
+*.p12
+
+# 依赖与系统文件
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

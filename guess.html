@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-title="doc.guess">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MapGuessr · 全景猜地点</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232dd4bf'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%2304231f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="index.html" title="返回模式选择" data-i18n-title="common.backToModes">
+        <span class="brand-mark">MG</span>
+        <div class="brand-text">
+          <strong>MapGuessr</strong>
+          <span data-i18n="guess.subtitle">模式一 · 全景猜地点</span>
+        </div>
+      </a>
+      <div class="hud">
+        <div class="hud-item">
+          <span data-i18n="guess.round">回合</span>
+          <b><i id="round-no">1</i><em>/</em><i id="round-total">5</i></b>
+        </div>
+        <div class="hud-item">
+          <span data-i18n="guess.score">累计得分</span>
+          <b id="total-score">0</b>
+        </div>
+      </div>
+      <a class="ghost-btn nav-link" href="index.html" data-i18n="common.home">返回首页</a>
+      <button class="ghost-btn" id="btn-restart" type="button" data-i18n="guess.restart">重新开始</button>
+    </header>
+
+    <main class="board">
+      <section class="stage" id="stage">
+        <div id="sv-view"></div>
+        <div class="hotspot-layer" id="hotspot-layer"></div>
+        <div class="stage-tip" id="stage-tip" data-i18n="guess.tip">拖动环视 · 滚轮缩放 · 点地面箭头可沿街前行</div>
+        <div class="stage-loading" id="stage-loading">
+          <span class="spinner"></span>
+          <p data-i18n="common.loadingPano">正在加载全景…</p>
+        </div>
+        <div class="hotspot-card" id="hotspot-card" hidden></div>
+        <div class="result-card" id="result-card" hidden></div>
+      </section>
+
+      <aside class="side">
+        <div class="map-block">
+          <div class="map-head">
+            <h2 data-i18n="guess.mapTitle">在平面地图上标出你的猜测</h2>
+            <p id="guess-readout" data-i18n="guess.readoutEmpty">尚未选点</p>
+          </div>
+          <div class="map-wrap" id="map-wrap">
+            <div id="world-map"></div>
+            <div class="map-zoom">
+              <button type="button" data-zoom="in" aria-label="放大地图" data-i18n-aria="guess.zoomIn">+</button>
+              <button type="button" data-zoom="out" aria-label="缩小地图" data-i18n-aria="guess.zoomOut">−</button>
+              <button type="button" data-zoom="reset" aria-label="复位地图" data-i18n-aria="guess.zoomReset">⟲</button>
+            </div>
+          </div>
+          <button class="primary-btn" id="btn-submit" type="button" disabled data-i18n="guess.submit">提交猜测</button>
+        </div>
+        <p class="side-note" data-i18n-html="guess.sideNote">地图可缩放拖动：滚轮或 <b>+ −</b>，点选你猜测的位置。提交后会揭晓真实位置、距离与得分。<br>每局从 8 个境外地点随机抽 5 个。全景为 Google 街景，可点地面箭头沿街走动；画面里的金色光标可点开文化科普。地图：OpenStreetMap。</p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/main.js?v=10"></script>
+</body>
+</html>
