@@ -1,5 +1,5 @@
 import { StreetViewViewer } from './streetview.js?v=10';
-import { ensureKey } from './keygate.js?v=10';
+import { ensureKey } from './keygate.js?v=14';
 import { applyI18n, t, pickLang, getLang } from './i18n.js?v=10';
 
 const $ = (id) => document.getElementById(id);

@@ -39,14 +39,12 @@ export function askForKey(message = '') {
       <form class="key-gate-card">
         <span class="kg-mark">MG</span>
         <h2>${t('key.title')}</h2>
-        <p class="kg-sub">${t('key.desc')}</p>
         <label class="kg-field">
           <span>${t('key.label')}</span>
           <input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="${t('key.placeholder')}">
         </label>
         <p class="kg-err">${message}</p>
         <button class="primary-btn" type="submit">${t('key.button')}</button>
-        <p class="kg-hint">${t('key.hint')}</p>
       </form>`;
     const form = layer.querySelector('form');
     const input = layer.querySelector('input');
