@@ -1,6 +1,6 @@
 import { StreetViewViewer, bearingDeg, distanceMeters } from './streetview.js?v=10';
 import { ensureKey } from './keygate.js?v=14';
-import { LeafletMap } from './leafletmap.js?v=10';
+import { LeafletMap } from './leafletmap.js?v=17';
 import { applyI18n, t, pickLang, locale } from './i18n.js?v=10';
 import {
   haversineKm,
