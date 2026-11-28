@@ -58,7 +58,7 @@ async function init() {
     await viewer.init();
 
     const [locRes, qRes] = await Promise.all([
-      fetch('data/locations.json?v=10'),
+      fetch('data/locations.json?v=12'),
       fetch('data/questions.json?v=6'),
     ]);
     if (!locRes.ok || !qRes.ok) throw new Error(t('quiz.dataFail'));

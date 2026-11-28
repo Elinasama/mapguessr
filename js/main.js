@@ -77,7 +77,7 @@ const currentLocation = () => state.order[state.index];
 
 async function init() {
   try {
-    const data = await fetch('data/locations.json?v=10').then((r) => {
+    const data = await fetch('data/locations.json?v=12').then((r) => {
       if (!r.ok) throw new Error(t('guess.loadingData', { status: r.status }));
       return r.json();
     });
